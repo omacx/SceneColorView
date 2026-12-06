@@ -8,6 +8,12 @@ Tested by the author on Windows with installed O3DE 2.8.0. Other platforms are n
 
 SceneColorView is an optional C++ rendering Gem. It captures HDR scene color immediately before transparent rendering and exposes the snapshot through the shared View SRG. It supplies a Material Canvas node and an AZSL sampling helper without modifying ForwardPassSrg or the engine's pipeline assets.
 
+## Preview
+
+![Scene color distortion demonstrated on a plane](docs/images/scene-color-demo.gif)
+
+The material samples the captured scene color with a UV offset to distort the background.
+
 ## Enable and use
 
 1. Download the Gem ZIP above and extract the `SceneColorView` folder outside your project's asset scan folder, for example `C:/Users/<you>/O3DE/Gems/SceneColorView`.
@@ -15,6 +21,16 @@ SceneColorView is an optional C++ rendering Gem. It captures HDR scene color imm
 3. Configure/build your project's Editor and launcher normally. For projects that enabled SceneColorView, CMake automatically installs the shared View SRG declarations described below. No separate setup file, Python installation or manual shader edit is required; setup uses O3DE's Python command. Restart the tools and let affected shaders finish processing.
 4. Add **Rendering > Scene Color View Capture** to one entity in the level. Choose full, half or quarter width/height and enable capture. Capture is off by default. Half width/height is 25% of full-resolution pixels; quarter is 6.25%.
 5. In Material Canvas, use **Scene Color (View SRG)** under View in a transparent material. UV Offset accepts float2/3/4 and uses X/Y only. Leave it zero for ordinary sampling; screen UV is automatic. Connect RGB to Emissive with Base Color black and specular/clear coat zero to avoid lighting captured color again.
+
+### Capture component
+
+![Scene Color View Capture component with resolution choices](docs/images/capture-component.png)
+
+### Material Canvas node
+
+![Scene Color View SRG node inputs and outputs](docs/images/material-canvas-node.png)
+
+Use a transparent material output. Connect RGB to Emissive and leave UV Offset at zero for an undistorted view.
 
 Custom AZSL shaders can include:
 
